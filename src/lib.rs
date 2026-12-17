@@ -139,7 +139,7 @@ impl<T: NftEventHandler + Send + Sync + 'static> Indexer for NftIndexer<T> {
         let get_context_lazy = || {
             let tx_sender_id = receipt.receipt.receipt.predecessor_id.clone();
             let contract_id = receipt.receipt.receipt.receiver_id.clone();
-            let transaction_id = transaction.transaction.transaction.hash;
+            let transaction_id = transaction.transaction.outcome.execution_outcome.id;
             let receipt_id = receipt.receipt.receipt.receipt_id;
             let block_height = receipt.block_height;
             let block_timestamp_nanosec = receipt.block_timestamp_nanosec;
